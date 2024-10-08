@@ -1,11 +1,25 @@
 # BamOS Documentation / Wiki
 
-### This is Wiki pages provide an overview of the project, it's structure and other detailed information.
+This Wiki will help you better understand the functioning of the OS,
+the structure of the project, and its conceptual foundation.
 
-## Sections
+## Preface
 
-- All general documentation parts are listed here:
-  - ### [Kernel docs](./kernel)
+The main goal is to develop a fast and multifunctional OS that will be compatible
+with user applications built for other systems (primarily GNU/Linux and Windows).
+Despite this, it should remain as simple and concise as possible.
+
+Other important aspects include the cleanliness and simplicity of the code itself, having good documentation, and maximum accessibility. These should become distinctive features of BamOS.
+
+## Content
+
+All general parts are listed here:
+
+  - [**Philosophy**](./Philosophy.md)
+  ---
+
+  - [**Kernel docs**](./Kernel.md)
+  ---
 
 ## Project structure
 
