@@ -44,7 +44,7 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
     - Interrupt system implementation
       - APIC (LAPIC, I/O APIC), PIC
       - IDT / Exceptions
-- [**Devices**](./Kernel/Devices)
+- [**Devices**](./Devices)
   - **Standards**
     - ACPI
     - [PCI](./Kernel/Devices/PCI)
