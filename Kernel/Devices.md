@@ -107,7 +107,7 @@ Device management requires the use of various mechanisms. Therefore, the `dev` s
 
   This subsystem provides a convenient API for performing platform-independent read/write operations and working with device registers.
 
-- **Interrupts** `dev.intr`
+- [**Interrupts**](./Interrupts) `dev.intr`
 
   Manages resources involved in interrupts and provides a convenient API for working with them.
 

@@ -49,7 +49,7 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
     - ACPI
     - [PCI](./Kernel/Devices/PCI)
   - Built-in drivers
-  - [**Interrupt System**](./Kernel/Devices/Interrupts)
+  - [**Interrupt System**](./Interrupts)
     - High-level interrupt handling
     - Resource management
   - [**Input/Output System**](./Kernel/Devices/IO)
