@@ -1,0 +1,151 @@
+# Device Management Subsystem
+
+One of the primary functions of any operating system is to simplify interactions with the hardware on which it operates.
+
+- For the end user, this is almost a seamless part of the OS, performing tons of critically important work.
+
+- For software/driver developers, this part of the system should provide a convenient, high-level interface for interacting with and managing devices, as well as functionality for working with them within the kernel itself.
+
+## Overview
+
+**Subsystem: `dev`**
+
+Device management revolves around three main components:
+
+### 1. Buses `dev.Bus`
+
+Conceptually, buses allow devices and their drivers to be grouped, enabling more efficient matching and combining of necessary elements.
+
+The bus stores a list of devices associated with it, as well as the drivers intended to work with devices on this bus. When new devices are registered on the bus, for example, through a bus driver, the bus's drivers are checked for compatibility with the device. If they match based on specific parameters, the bus driver calls the `probe` function of the driver for further compatibility checks by the driver itself, and if successful, the device is assigned to the driver.
+
+When a device is removed, the reverse process occurs, first detaching the device from the driver and then from the bus.
+
+If no suitable driver is found for a device, it remains *unbound* and will be checked again if a new driver is registered for that bus.
+
+When a driver is added, the bus iterates over all *unbound* devices and performs the same compatibility checks with the added driver.
+
+---
+
+To register a new bus in the system, the driver must call `dev.registerBus(...)` and pass the necessary parameters:
+- **Name**
+
+  The bus name must be known at compile time to allow device drivers to dynamically access the bus object. The driver developer can find the name of a specific bus in the documentation and then call `dev.getBus`.
+
+- **Operations**:
+  - `match` to check device compatibility with the driver.
+  - `remove` to free resources when the device is removed.
+
+### 2. Devices `dev.Device`
+
+Devices represent real or virtual components within the system, managed by the bus. They can be attached to a specific driver, which will implement certain functionalities for the device.
+
+Essentially, they are just structures that can store various specific data required by the device driver or bus to interact with them.
+
+Devices can be registered either by device drivers or by the bus driver, for example, by enumerating all devices on the bus or through hot-plug interrupt detection.
+
+---
+
+Device registration is done as follows: the driver calls `dev.registerDevice(...)`, passing the necessary parameters, such as:
+- **Name**
+
+  Since a device's name may change during operation (e.g., from the moment of registration to when the driver takes control), it is dynamic and may require memory allocation. To simplify this process, the subsystem provides APIs:
+  - `dev.nameOf(str)`: sets the name based on a constant string.
+  - `dev.nameFmt(fmt, args)`: sets the name through string formatting, useful for dynamic naming, for example: `pci:0000:00:00.00`, `pci:00fc:aa:20.01`
+
+- **The bus to which the device belongs**
+
+  If it is the bus driver, it can refer to the bus object obtained during its registration.
+
+  Another approach is to obtain the bus object via `dev.getBus(name)` by specifying the bus name.
+  > The specific bus name can be found in the bus driver's documentation.
+
+- **The driver managing the device**
+
+  This is optional and can be set to `null`, in which case the bus is responsible for finding a suitable driver for the device.
+
+  If the device driver registers a device that is already compatible with it, it can pass the driver object obtained during registration.
+
+### 3. **Drivers** `dev.Driver`
+
+A driver is the functional element in the device system, adding new capabilities for each device and implementing specific functionality.
+
+To work within the subsystem, the driver developer must implement the following functions:
+  - `probe(device) dev.ProbeResult`
+
+    The function can use various methods to check the driver’s compatibility with a specific device.
+  
+    If successful, it initializes the device, performs the necessary setup for its further use, and returns `success`.
+
+    Otherwise, it returns `unmatched`.
+
+  - `remove(device)`
+
+    Called when a device is removed, to detach it from the driver, allowing the driver to free up all resources allocated for this device.
+
+---
+
+Driver registration is performed by calling `dev.registerDriver`. Parameters include:
+- **Name**
+
+  The driver name must also be known at compile time, as it is purely informational and not intended to change at runtime.
+
+- **Bus**
+
+  The bus for which the driver is targeted. The bus object can be obtained using `dev.getBus(name)`.
+
+- **Operations**
+
+  Specify the operations implemented by the driver, such as `probe`, `remove`, etc.
+
+## Internal Subsystems
+
+Device management requires the use of various mechanisms. Therefore, the `dev` subsystem also includes its internal systems:
+
+> More detailed information is available via the links.
+
+- **Input/Output** `dev.io`
+
+  This subsystem provides a convenient API for performing platform-independent read/write operations and working with device registers.
+
+- **Interrupts** `dev.intr`
+
+  Manages resources involved in interrupts and provides a convenient API for working with them.
+
+## Internal Implementations
+
+The subsystem also includes various drivers and components for the most common hardware and standards.
+
+### Platform Bus
+
+The first and special bus in the device subsystem is the platform bus: `platform`. It is provided for platform-specific devices that cannot be discovered without specific code, such as RTC or HPET.
+
+The key feature here is that platform drivers themselves are responsible for adding devices to this bus, not the bus driver.
+
+Thus, a special functionality is used for platform drivers.
+
+When registering the driver, the platform bus must be passed as the target for the driver, and the `probe` function should be specified as the `.platform` member. The function is called when the driver is registered, so the driver object is passed to it upon invocation, as the driver module itself does not have prior access to the registered driver object.
+
+The `probe` function should look as follows:
+- `fn probe(self: *dev.Driver) dev.Driver.Operations.ProbeResult`
+
+  As seen in the prototype, the platform driver object is passed to the function, not the device. The driver should check for the presence of devices it targets, and if found, register them in the system by calling the member function `self.addDevice(...)`, which automatically associates the added device with the bus and the driver.
+
+### Standards
+
+> More detailed information is available via the links.
+
+- **PCI** `dev.pci`
+
+  PCI bus driver.
+
+- **ACPI** `dev.acpi`
+
+  Interface for working with *Advanced Configuration and Power Interface* and various tables.
+
+### Built-in Drivers
+
+Drivers that are part of the kernel are located at `/dev/drivers`.
+
+Built-in drivers do not require dynamic linking and are initialized in the order specified in the `dev.AutoInit` structure.
+
+Some bus drivers, such as `dev.pci`, are also considered built-in.
