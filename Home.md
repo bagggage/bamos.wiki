@@ -15,10 +15,10 @@ Other important aspects include the cleanliness and simplicity of the code itsel
 
 All general parts are listed here:
 
-  - [**Philosophy**](./Philosophy.md)
+  - [**Philosophy**](./Philosophy)
   ---
 
-  - [**Kernel docs**](./Kernel.md)
+  - [**Kernel docs**](./Kernel)
   ---
 
 ## Project structure

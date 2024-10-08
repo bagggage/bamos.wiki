@@ -35,7 +35,7 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
 
 > The most significant ones are **highlighted** in bold. Some have documentation available via links.
 
-- [**Architecture**](./Kernel/Architecture.md)
+- [**Architecture**](./Kernel/Architecture)
   - Template
   - **x86-64**
     - Paging
@@ -44,29 +44,29 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
     - Interrupt system implementation
       - APIC (LAPIC, I/O APIC), PIC
       - IDT / Exceptions
-- [**Devices**](./Kernel/Devices.md)
+- [**Devices**](./Kernel/Devices)
   - **Standards**
     - ACPI
-    - [PCI](./Kernel/Devices/PCI.md)
+    - [PCI](./Kernel/Devices/PCI)
   - Built-in drivers
-  - [**Interrupt System**](./Kernel/Devices/Interrupts.md)
+  - [**Interrupt System**](./Kernel/Devices/Interrupts)
     - High-level interrupt handling
     - Resource management
-  - [**Input/Output System**](./Kernel/Devices/IO.md)
+  - [**Input/Output System**](./Kernel/Devices/IO)
     - Registers
     - Access mechanisms
         - MMIO, PIO
-- [**Virtual Memory**](./Kernel/VM.md)
+- [**Virtual Memory**](./Kernel/VM)
   - Page table management
   - Physical page allocator
   - Various memory allocators
-- [**Virtual File System**](./Kernel/VFS.md)
-- [**Logging System**](./Kernel/Logging.md)
-- [**Boot**](./Kernel/Boot.md)
+- [**Virtual File System**](./Kernel/VFS)
+- [**Logging System**](./Kernel/Logging)
+- [**Boot**](./Kernel/Boot)
 - **Video** (*may be removed in the future*)
   - Framebuffers
   - Text output
-- [**Utilities**](./Kernel/Utils.md)
+- [**Utilities**](./Kernel/Utils)
   - Data structures
 
 #### Main Components:
