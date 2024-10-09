@@ -93,7 +93,7 @@ To access and reserve a specific range of I/O space for your device, use:
   - `name`: the name used during mechanism initialization in the `io.request` call.
   - `bus_width`: defines the data size for read/write operations.
 
-  Supported options are: `byte`: u8, `word`: u16, `dword`: u32; `qword` is not supported.
+    Supported options are: `byte`: u8, `word`: u16, `dword`: u32; `qword` is not supported.
 
 #### API Functions
 
@@ -120,7 +120,7 @@ Writing:
   - `name`: the name used during mechanism initialization in the `io.request` call.
   - `bus_width`: defines the data size for read/write operations.
 
-  Supported options are: `byte`: u8, `word`: u16, `dword`: u32, `qword`: u64.
+    Supported options are: `byte`: u8, `word`: u16, `dword`: u32, `qword`: u64.
 
 #### API Functions
 
