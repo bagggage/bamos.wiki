@@ -88,9 +88,9 @@ pub fn use() void {
   - `base`: the base address specified during `io.request`.
   - `io_type`: the I/O type specified during `io.request`.
 
-### I/O Ports
+## I/O Ports
 
-#### Mechanism
+### Mechanism
 
 `io.IoPortsMechanism(name, bus_width) type`
 
@@ -103,7 +103,7 @@ pub fn use() void {
 
     Supported options are: `byte`: u8, `word`: u16, `dword`: u32; `qword` is not supported.
 
-#### API Functions
+### API Functions
 
 Reading:
 - `io.inb`: read one byte.
@@ -115,9 +115,9 @@ Writing:
 - `io.outw`: write one word.
 - `io.outl`: write a double word.
 
-### MMIO Space
+## MMIO Space
 
-#### Mechanism
+### Mechanism
 
 `io.MmioMechanism(name, bus_width) type`
 
@@ -130,7 +130,7 @@ Writing:
 
     Supported options are: `byte`: u8, `word`: u16, `dword`: u32, `qword`: u64.
 
-#### API Functions
+### API Functions
 
 Reading:
 - `io.readb`: read one byte.
