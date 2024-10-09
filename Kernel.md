@@ -35,7 +35,7 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
 
 > The most significant ones are **highlighted** in bold. Some have documentation available via links.
 
-- [**Architecture**](./Kernel/Architecture)
+- **Architecture**
   - Template
   - **x86-64**
     - Paging
@@ -47,7 +47,7 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
 - [**Devices**](./Devices)
   - **Standards**
     - ACPI
-    - [PCI](./Kernel/Devices/PCI)
+    - PCI
   - Built-in drivers
   - [**Interrupt System**](./Interrupts)
     - High-level interrupt handling
@@ -56,17 +56,17 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
     - [Registers](./Registers)
     - Access mechanisms
         - MMIO, PIO
-- [**Virtual Memory**](./Kernel/VM)
+- **Virtual Memory**
   - Page table management
   - Physical page allocator
   - Various memory allocators
-- [**Virtual File System**](./Kernel/VFS)
-- [**Logging System**](./Kernel/Logging)
-- [**Boot**](./Kernel/Boot)
+- **Virtual File System**
+- **Logging System**
+- **Boot**
 - **Video** (*may be removed in the future*)
   - Framebuffers
   - Text output
-- [**Utilities**](./Kernel/Utils)
+- **Utilities**
   - Data structures
 
 #### Main Components:
