@@ -131,7 +131,7 @@ Additionally, register information can be automatically generated based on a use
 
 - `regs.from(Layout)`
 
-  Generates register information and returns a slice of `[]const regs.Register`.
+  Generates registers information and returns a slice of `[]const regs.Register`.
 
   - `Layout`: the name of the user-defined structure.
 
@@ -242,7 +242,7 @@ pub fn deinit() void {
 }
 ```
 
-### Automatic Register Layout Based on a Structure
+### Automatic Registers Layout Based on a Structure
 
 The code is similar to the manual register example, with minor differences in the `dev.regs.Group` call.
 
@@ -270,16 +270,16 @@ const UartRegsLayout = packed union {
         modem_status: dev.regs.ReadOnlyP(u8),
 
         scratch: u8
-    };
+    },
     dlab_1: packed struct {
         div_lo: u8,
         div_hi: u8
-    };
+    },
 
     intr: packed struct { // Just for `intr_id` register.
         _offset: u16,
 
         intr_id: dev.regs.ReadOnlyP(u8);
-    };
+    },
 };
 ```
