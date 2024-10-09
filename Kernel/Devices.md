@@ -103,13 +103,17 @@ Device management requires the use of various mechanisms. Therefore, the `dev` s
 
 > More detailed information is available via the links.
 
-- **Input/Output** `dev.io`
+- [**Input/Output**](./Input-Output) `dev.io`
 
   This subsystem provides a convenient API for performing platform-independent read/write operations and working with device registers.
 
 - [**Interrupts**](./Interrupts) `dev.intr`
 
   Manages resources involved in interrupts and provides a convenient API for working with them.
+
+- [**Registers API**](./Registers) `dev.regs`
+
+  Useful common API for work with devices registers.
 
 ## Internal Implementations
 

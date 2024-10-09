@@ -52,8 +52,8 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
   - [**Interrupt System**](./Interrupts)
     - High-level interrupt handling
     - Resource management
-  - [**Input/Output System**](./Kernel/Devices/IO)
-    - Registers
+  - [**Input/Output System**](./Input-Output)
+    - [Registers](./Registers)
     - Access mechanisms
         - MMIO, PIO
 - [**Virtual Memory**](./Kernel/VM)
