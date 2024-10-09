@@ -15,7 +15,7 @@ Therefore, despite the kernel’s monolithic nature, the code is clearly divided
 
 This helps maintain code readability and scalability.
 
-#### Rationale
+### Rationale
 
 Monolithic kernels are often more tightly coupled compared to microkernels, which can lead to increased code dependency and is often considered bad practice for large-scale software. However, despite potential drawbacks, the primary reason for choosing this approach is to avoid the dynamic code issues seen in microkernels: system components do not know the complete system configuration in advance or the availability of subsystems. This necessitates dynamic identification of individual modules, their dynamic loading, and other aspects that are primarily **service-related** and do not directly provide specific functionality. This complicates the system without adding significant new capabilities for device management.
 
@@ -23,7 +23,7 @@ Moreover, an OS is always aimed at performing common tasks: working with hardwar
 
 Thus, it is logical to implement pre-required known components in one place, gaining all the benefits of compile-time optimization and more.
 
-### Structure
+## Structure
 
 The kernel can be represented as a tree-like structure, starting with the main kernel subsystems and branching out with more details.
 
@@ -31,7 +31,7 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
 
 > The structure reflects the kernel's current development stage.
 
-#### Subsystems:
+### Subsystems:
 
 > The most significant ones are **highlighted** in bold. Some have documentation available via links.
 
@@ -69,7 +69,7 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
 - **Utilities**
   - Data structures
 
-#### Main Components:
+### Main Components:
 
 The kernel also includes specific components that are quite self-contained and do not belong to any particular subsystem.
 
@@ -85,6 +85,6 @@ The kernel also includes specific components that are quite self-contained and d
 
   Functionality for working with individual processor cores.
 
-### Additional Information
+## Additional Information
 
 For more information, feel free to explore the kernel’s source code, which also contains additional documentation in the form of comments.

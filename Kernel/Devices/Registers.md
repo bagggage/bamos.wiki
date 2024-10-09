@@ -17,7 +17,7 @@ They then write specific `read` and `write` functions.
 
 Since this is a common task, many aspects can be generalized and pre-implemented. To ensure uniform and clean code in drivers, this API is presented in the kernel.
 
-### Register Group `regs.Group`
+## Register Group `regs.Group`
 
 A register group is a structure that abstracts working with a specific group of registers.
 
@@ -46,7 +46,7 @@ With it, you can define the method or mechanism ([`dev.io.Mechanism`](./Input-Ou
 
     Each register in the slice is of type [`regs.Register`](#register-regsregister), see below.
 
-#### Usage
+### Usage
 
 To use, you need to create an instance of the group structure.
 
@@ -104,7 +104,7 @@ Interacting with registers:
 
     This function is useful when you need to write an entire user-defined structure to a register, for example, after initially obtaining the structure using `get`.
 
-### Register `regs.Register`
+## Register `regs.Register`
 
 A structure used to provide register information to `io.Group`.
 

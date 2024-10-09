@@ -70,15 +70,23 @@ pub fn use() void {
 
 ## I/O API
 
-To access and reserve a specific range of I/O space for your device, use:
-
 `io.request(name, base, size, io_type)`
+
+  Reserves a specific range of I/O space for device.
+
   - `name`: the name of the region, used for informational purposes only.
   - `base`: the base address of the I/O space.
   - `size`: the size of the space relative to the base address.
   - `io_type`: the type of space, which can be `io_ports` or `mmio`.
 
   The function returns `null` if the request fails, for example, if the space is already occupied by another device.
+
+`io.release(base, io_type)`
+
+  Releases the reserved range of I/O space.
+
+  - `base`: the base address specified during `io.request`.
+  - `io_type`: the I/O type specified during `io.request`.
 
 ### I/O Ports
 
