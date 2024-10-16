@@ -29,6 +29,7 @@ The kernel can be represented as a tree-like structure, starting with the main k
 
 Thanks to the clear project organization, the subsystem hierarchy mostly mirrors the directory and file hierarchy of the source code.
 
+> [!NOTE]
 > The structure reflects the kernel's current development stage.
 
 ### Subsystems:

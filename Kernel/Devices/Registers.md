@@ -147,6 +147,7 @@ Additionally, register information can be automatically generated based on a use
 
       > `u<x>`: the type, an unsigned integer where `x` is the bit width.
 
+      > [!IMPORTANT]
       > For `packed` or `extern` structs, use the postfix `P` or `E`: `regs.ReadOnlyP(u32)`, `regs.WriteOnlyE(u32)`, etc.
 
     By default, other registers are read-write.
@@ -155,6 +156,7 @@ Additionally, register information can be automatically generated based on a use
 
     If `Layout` is a `union`, then the `Layout` itself is interpreted as a group of `Layout`s. In this case, each `union` field allows you to define its own set of unique registers with their own names and offsets.
     
+    > [!NOTE]
     > However, register names must not be duplicated.
 
     Example:

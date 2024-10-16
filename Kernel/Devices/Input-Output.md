@@ -10,7 +10,10 @@ It offers a platform-independent API for working with **MMIO space** and **I/O p
 
 Additionally, for security purposes, the system provides functionality for managing and monitoring the address ranges of input/output spaces, binding them to specific devices. This helps resolve conflicts that arise when multiple drivers attempt to access the same I/O addresses.
 
-> Of course, you can bypass the I/O space reservation functions for your device and directly use the read/write functions. However, this is strongly discouraged and such code is generally not allowed in the kernel.
+> [!CAUTION]
+> Of course, you can bypass the I/O space reservation functions for your device
+> and directly use the read/write functions. However,
+> this is strongly discouraged and such code is generally not allowed in the kernel.
 
 ## I/O Mechanism `io.Mechanism`
 

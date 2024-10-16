@@ -57,6 +57,7 @@ Device registration is done as follows: the driver calls `dev.registerDevice(...
   If it is the bus driver, it can refer to the bus object obtained during its registration.
 
   Another approach is to obtain the bus object via `dev.getBus(name)` by specifying the bus name.
+  > [!IMPORTANT]
   > The specific bus name can be found in the bus driver's documentation.
 
 - **The driver managing the device**
