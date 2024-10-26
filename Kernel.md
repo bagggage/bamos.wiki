@@ -58,9 +58,9 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
     - [Registers](./Registers)
     - Access mechanisms
         - MMIO, PIO
-- **Virtual Memory**
-  - Page table management
-  - Physical page allocator
+- [**Virtual Memory**](./Virtual-Memory)
+  - [Page table management](./Virtual-Memory#working-with-page-tables)
+  - [Physical page allocator](./Virtual-Memory#page-allocator-vmpageallocator)
   - Various memory allocators
 - **Virtual File System**
 - **Logging System**
