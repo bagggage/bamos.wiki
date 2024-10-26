@@ -10,7 +10,16 @@ One of the primary functions of any operating system is to simplify interactions
 
 **Subsystem: `dev`**
 
-Device management revolves around three main components:
+Device management is divided into two levels:
+
+- Low-level
+- High-level
+
+The low-level involves system interaction with drivers, providing drivers with basic information about devices.
+
+The high-level allows device drivers to offer a high-level interface for the system to interact with the device. This level is described in the [**Classes**](./Device-Classes) section.
+
+The low-level is based on three main components:
 
 ### 1. Buses `dev.Bus`
 
@@ -103,6 +112,10 @@ Driver registration is performed by calling `dev.registerDriver`. Parameters inc
 Device management requires the use of various mechanisms. Therefore, the `dev` subsystem also includes its internal systems:
 
 > More detailed information is available via the links.
+
+- [**Objects and classes**](./Device-Classes) `dev.obj`/`dev.classes`
+
+  Enables drivers to provide a high-level interface for working with devices.
 
 - [**Input/Output**](./Input-Output) `dev.io`
 

@@ -46,6 +46,7 @@ Thanks to the clear project organization, the subsystem hierarchy mostly mirrors
       - APIC (LAPIC, I/O APIC), PIC
       - IDT / Exceptions
 - [**Devices**](./Devices)
+  - [**Classes**](./Device-Classes)
   - **Standards**
     - ACPI
     - PCI
